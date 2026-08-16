@@ -301,6 +301,7 @@ export interface MQTTConfiguration {
     customizations: {
         topicPrefix: string;
         provideMapData: boolean;
+        configurationUrl: string;
     };
     interfaces: {
         homie: {
@@ -344,6 +345,7 @@ export interface MQTTProperties {
         };
         customizations: {
             topicPrefix: string;
+            configurationUrl: string;
         };
     };
     optionalExposableCapabilities: Array<string>;

@@ -717,6 +717,19 @@ const MQTTConnectivity = (): React.ReactElement => {
                     mqttConfiguration={mqttConfiguration}
                     modifyMQTTConfig={modifyMQTTConfig}
 
+                    title="Configuration URL"
+                    helperText="The URL that Home Assistant links to as the robot's configuration page. Defaults to the mDNS hostname. Use e.g. http://<ip-address> if mDNS does not resolve on your network."
+                    required={false}
+                    configPath={["customizations", "configurationUrl"]}
+                    additionalProps={{
+                        placeholder: mqttProperties.defaults.customizations.configurationUrl,
+                        color: "primary",
+                    }}
+                />
+                <MQTTInput
+                    mqttConfiguration={mqttConfiguration}
+                    modifyMQTTConfig={modifyMQTTConfig}
+
                     title="Identifier"
                     helperText="The machine-readable name of the robot"
                     required={false}

@@ -75,7 +75,8 @@ class MqttController {
                 identifier: Tools.GET_HUMAN_READABLE_SYSTEM_ID()
             },
             customizations: {
-                topicPrefix: "valetudo"
+                topicPrefix: "valetudo",
+                configurationUrl: ""
             }
         };
 
@@ -245,6 +246,10 @@ class MqttController {
 
         if (!this.currentConfig.customizations.topicPrefix) {
             this.currentConfig.customizations.topicPrefix = this.configDefaults.customizations.topicPrefix;
+        }
+
+        if (!this.currentConfig.customizations.configurationUrl) {
+            this.currentConfig.customizations.configurationUrl = this.configDefaults.customizations.configurationUrl;
         }
 
         this.currentConfig.stateTopic = this.currentConfig.customizations.topicPrefix + "/" + this.currentConfig.identity.identifier + "/$state";
@@ -975,6 +980,7 @@ module.exports = MqttController;
  * @property {object} customizations
  * @property {string} customizations.topicPrefix
  * @property {boolean} customizations.provideMapData
+ * @property {string} customizations.configurationUrl
  *
  * @property {object} interfaces
  *

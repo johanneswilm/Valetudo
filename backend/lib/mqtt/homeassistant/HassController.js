@@ -52,6 +52,7 @@ class HassController {
 
         this.topicPrefix = this.controller.currentConfig.customizations.topicPrefix;
         this.identifier = this.controller.currentConfig.identity.identifier;
+        this.configurationUrl = this.controller.currentConfig.customizations.configurationUrl;
         this.qos = this.controller.currentConfig.qos;
 
         this.objectId = `valetudo_${this.identifier.toLowerCase()}`;
@@ -81,7 +82,9 @@ class HassController {
             name: this.friendlyName,
             identifiers: [this.identifier],
             sw_version: Tools.GET_VALETUDO_VERSION(),
-            configuration_url: `http://${Tools.GET_ZEROCONF_HOSTNAME()}`
+            configuration_url: this.configurationUrl !== "" ?
+                this.configurationUrl :
+                `http://${Tools.GET_ZEROCONF_HOSTNAME()}`
         };
     }
 

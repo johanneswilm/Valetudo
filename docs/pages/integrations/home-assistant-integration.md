@@ -31,6 +31,10 @@ Usually, it's a network-related or ACL issue.
 Also, keep in mind that MQTT Autodiscovery will **not** create a "New devices discovered on your network" notification in Home Assistant.
 The new Valetudo Device will just be there.
 
+By default, the "Visit" link in the Home Assistant device page points to `http://valetudo-<systemid>.local`.
+If mDNS does not resolve on your network, you can set a custom URL (e.g. `http://<ip-address>`) in
+**MQTT → Customizations → Configuration URL** in the Valetudo web UI.
+
 ### Building Dashboards with Valetudo
 
 ![ha-demo-dashboard.png](../img/ha-demo-dashboard.png)

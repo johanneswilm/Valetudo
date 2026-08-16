@@ -51,7 +51,8 @@
         },
         "customizations": {
             "topicPrefix": "",
-            "provideMapData": true
+            "provideMapData": true,
+            "configurationUrl": ""
         },
         "optionalExposedCapabilities": []
     },
